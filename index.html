@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxi Rush — 2D Arcade Driving</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Top HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-card cash-card">
+          <span class="label">CASH</span>
+          <span id="cashValue" class="value">$0</span>
+        </div>
+        <div class="hud-card">
+          <span class="label">DELIVERIES</span>
+          <span id="deliveriesValue" class="value">0</span>
+        </div>
+        <div class="hud-card combo-card" id="comboCard">
+          <span class="label">COMBO</span>
+          <span id="comboValue" class="value">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-card timer-card" id="timerCard">
+          <span class="label">TIME</span>
+          <span id="timerValue" class="value">60.0</span>
+        </div>
+        <div id="missionBanner" class="mission-banner">
+          <span id="missionText">Find a passenger!</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card">
+          <span class="label">SPEED</span>
+          <span id="speedValue" class="value">0 MPH</span>
+        </div>
+        <div class="hud-card boost-card">
+          <span class="label">NITRO</span>
+          <div class="boost-bar-bg">
+            <div id="boostBar" class="boost-bar-fill"></div>
+          </div>
+        </div>
+        <button id="muteBtn" class="icon-btn" title="Toggle Sound (M)">🔊</button>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay">
+      <div class="modal">
+        <div class="taxi-badge">🚕</div>
+        <h1>TAXI RUSH</h1>
+        <p class="subtitle">Pick up passengers. Beat the clock. Own the streets.</p>
+        <div class="controls-grid">
+          <div><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or <kbd>Arrows</kbd> — Drive</div>
+          <div><kbd>Space</kbd> — Handbrake / Drift</div>
+          <div><kbd>Shift</kbd> — Nitro Boost</div>
+          <div><kbd>H</kbd> — Honk Horn &nbsp;|&nbsp; <kbd>P</kbd> — Pause</div>
+        </div>
+        <button id="startBtn" class="primary-btn">START SHIFT</button>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="overlay hidden">
+      <div class="modal">
+        <h2>SHIFT PAUSED</h2>
+        <p class="subtitle">Take a breather, cabbie.</p>
+        <button id="resumeBtn" class="primary-btn">RESUME</button>
+        <button id="restartPauseBtn" class="secondary-btn">RESTART</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <div class="modal">
+        <h2>SHIFT OVER!</h2>
+        <div class="stats-summary">
+          <div class="stat-row">
+            <span>Total Cash</span>
+            <strong id="finalCash">$0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Passengers Delivered</span>
+            <strong id="finalDeliveries">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Best Combo</span>
+            <strong id="finalCombo">x1</strong>
+          </div>
+          <div class="stat-row">
+            <span>High Score</span>
+            <strong id="highScore">$0</strong>
+          </div>
+        </div>
+        <button id="restartBtn" class="primary-btn">DRIVE AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
